@@ -55,7 +55,8 @@ p { margin: 0; }
 .nav { position: relative; z-index: 2; margin: 18px auto 0; width: calc(100% - 2 * var(--pad-x)); max-width: var(--max); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 10px 10px 18px; border-radius: 999px; background: rgba(28,10,12,.45); border-color: rgba(243,221,212,.14); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand svg { width: 34px; height: 34px; }
-.wordmark { font-family: var(--font-display); font-weight: 300; font-size: 26px; line-height: 1; letter-spacing: -.01em; }
+.wordmark { font-family: var(--font-display); font-weight: 300; font-size: 26px; line-height: 1; letter-spacing: 0; }
+.wordmark b { font-weight: 700; }
 .nav__links { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .nav__links a:not(.btn) { text-decoration: none; font-size: 15px; padding: 12px; opacity: .85; }
 .nav__links a:not(.btn):hover { opacity: 1; }
@@ -74,12 +75,13 @@ p { margin: 0; }
 .stage { position: relative; max-width: 1360px; margin: 8px auto 0; --s: 1; }
 .stage__box { position: relative; width: 100%; aspect-ratio: 1360 / 765; }
 .stage__inner { position: absolute; left: 0; top: 0; width: 1360px; height: 765px; transform-origin: 0 0; transform: scale(var(--s)); }
-.stage__photo { position: absolute; inset: 0; width: 1360px; height: 765px; max-width: none; }
+/* The photo is not inside the scaled layer on purpose: outside it, lighten blends it with the ghost wordmark behind. */
+.stage__photo { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: lighten; }
 .fade-edges { -webkit-mask-image: var(--fade-x), var(--fade-y); -webkit-mask-composite: source-in; mask-image: var(--fade-x), var(--fade-y); mask-composite: intersect; }
 .screen { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; overflow: hidden; transform-origin: 0 0;
   transform: matrix3d(0.32199613,0.014917209,0,-7.3063702e-05,-0.059943885,0.43629845,0,1.0647946e-07,0,0,1,0,575,106,0,1);
   background: radial-gradient(80% 90% at 30% 20%, #3A1A1E 0%, #170B0D 60%, #0B0708 100%); }
-.screen .mg { position: absolute; left: 220px; top: 44px; }
+.screen .mg { position: absolute; left: 220px; top: 20px; }
 .screen__glare { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 35%, rgba(255,255,255,0) 60%); pointer-events: none; }
 .float { position: absolute; padding: 18px 20px; border-radius: 20px; }
 .float small { display: block; font-size: 13px; color: var(--muted); }
@@ -95,7 +97,7 @@ p { margin: 0; }
 .split__text { flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; }
 .split__text p { color: var(--muted); }
 .frame { flex: 2 1 560px; padding: 22px; border-radius: 28px; box-shadow: 0 40px 140px rgba(178,55,48,.25); --s: 1; }
-.frame__box { position: relative; width: 100%; aspect-ratio: 840 / 720; }
+.frame__box { position: relative; width: 100%; aspect-ratio: 840 / 760; }
 .frame__box .mg { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--s)); }
 .usb { flex: 3 1 520px; }
 .usb img { width: 100%; height: auto; }
@@ -120,12 +122,13 @@ p { margin: 0; }
 .plan .btn { margin-top: auto; }
 
 .footer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 96px; padding-bottom: 40px; color: #9C8A84; font-size: 14px; }
-.footer__brand { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.footer__brand { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; text-decoration: none; color: inherit; }
+.footer__brand:hover { color: var(--text); }
 .footer__brand img { height: 22px; width: auto; }
 
 /* ---------- The app window (MusicGeek v0.10, from the SwiftUI code) ---------- */
 .mg { --bg: #1C1C1E; --card: rgba(38,38,40,.75); --chip: #38383A; --border: rgba(255,255,255,.07); --text: #ECECEE; --muted: #8E8E93; --red: #B23730; --red-text: #E0675F; --green: #34C759; --amber: #E0A030;
-  width: 840px; height: 720px; padding: 0 18px 12px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px; overflow: hidden; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px rgba(255,255,255,.1);
+  width: 840px; height: 760px; padding: 0 18px 12px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px; overflow: hidden; background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px rgba(255,255,255,.1);
   font: 13px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, sans-serif; letter-spacing: 0; text-align: left; }
 .mg svg { display: block; flex: none; }
 .mg-head { display: flex; align-items: center; gap: 10px; padding-top: 18px; height: 36px; flex: none; }
