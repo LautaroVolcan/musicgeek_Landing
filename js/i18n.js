@@ -41,7 +41,8 @@ window.MG_I18N = {
     'price.proBtn': 'Get Pro',
     'foot.credit': 'Designed and developed by Croscat Studio',
     'foot.privacy': 'Privacy',
-    'foot.support': 'Support'
+    'foot.support': 'Support',
+    'mac.file': 'File', 'mac.edit': 'Edit', 'mac.view': 'View', 'mac.window': 'Window', 'mac.help': 'Help', 'mac.clock': 'Sat 23:40'
   },
   es: {
     'meta.title': 'MusicGeek · ¿Tu FLAC es lossless de verdad?',
@@ -83,6 +84,7 @@ window.MG_I18N = {
     'price.proBtn': 'Comprar Pro',
     'foot.credit': 'Diseñado y desarrollado por Croscat Studio',
     'foot.privacy': 'Privacidad',
-    'foot.support': 'Soporte'
+    'foot.support': 'Soporte',
+    'mac.file': 'Archivo', 'mac.edit': 'Edición', 'mac.view': 'Visualización', 'mac.window': 'Ventana', 'mac.help': 'Ayuda', 'mac.clock': 'sáb 23:40'
   }
 };

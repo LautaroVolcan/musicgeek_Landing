@@ -43,8 +43,8 @@
 
   // ---------- Analyze ----------
   const FILES = {
-    fake: { name: 'track_07', mid: '3:06', dur: '6:12', bitrate: '912 kbps', size: '42.4', lufs: '-8.9', lra: '5.2', tp: '-0.3', spec: 'assets/img/spec-fake.jpg' },
-    real: { name: 'track_08', mid: '2:54', dur: '5:48', bitrate: '1.012 kbps', size: '44.1', lufs: '-9.6', lra: '6.1', tp: '-0.8', spec: 'assets/img/spec-real.jpg' }
+    fake: { name: 'track_07', mid: '3:06', dur: '6:12', bitrate: '912 kbps', size: '42.4', lufs: '-8.9', lra: '5.2', tp: '-0.3', spec: 'assets/img/spec-fake.webp' },
+    real: { name: 'track_08', mid: '2:54', dur: '5:48', bitrate: '1.012 kbps', size: '44.1', lufs: '-9.6', lra: '6.1', tp: '-0.8', spec: 'assets/img/spec-real.webp' }
   };
 
   function analyzeView(st, L, dec) {

@@ -13,7 +13,7 @@ js/i18n.js            page texts in English and Spanish (Spain, tú)
 js/app-window.js      draws the MusicGeek window, matching the real app (v0.10): Analyze, Artwork and Convert tabs
 js/main.js            language, tabs and demo actions of the window, scaling of the fixed-size pieces
 assets/fonts/         Croscat Ash (OFL) and Satoshi (ITF FFL), each with its license
-assets/img/           hero render, USB render, spectrograms, Croscat Studio logo, favicon
+assets/img/           hero render (WebP 1360/2040), desktop wallpaper, ghost-word mask, USB render, spectrograms, logo, favicon
 ```
 
 ## Run it locally
@@ -34,6 +34,7 @@ English and Spanish in the same page. Order of choice: `?lang=es` / `?lang=en` i
 
 ## Notes
 
+- The big MUSICGEEK behind the laptop is masked with `hero-ghost-mask.png` (the laptop cut out of the render), so it never sits on top of the Mac. If the render changes, the mask has to be redone.
 - The hero places the app window on the laptop screen with a `matrix3d` transform calculated from the screen corners in `hero-laptop.jpg`. If the render changes, the matrix in `.screen` has to be recalculated.
 - The window texts come from the app's own strings (EN and ES are both in `app-window.js`). Keep them in sync when the app changes.
 - Placeholders still to fill: Pro price (`[PRECIO]`), download and checkout links (`href="#"`), Privacy and Support pages.

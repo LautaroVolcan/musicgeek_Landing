@@ -140,7 +140,7 @@
     all();
   }
 
-  ['assets/img/spec-fake.jpg', 'assets/img/spec-real.jpg'].forEach((src) => { new Image().src = src; });
+  ['assets/img/spec-fake.webp', 'assets/img/spec-real.webp'].forEach((src) => { new Image().src = src; });
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

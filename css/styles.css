@@ -35,7 +35,11 @@ p { margin: 0; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad-x); }
-.glass { background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.glass { background: var(--glass); border: 1px solid var(--glass-line); }
+/* Live blur only on small pieces over busy backgrounds; big panels use a flat tint (blur there is slow to paint). */
+.nav.glass, .float.glass { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.card.glass { background: rgba(32,13,15,.72); }
+.frame.glass { background: rgba(30,12,14,.7); }
 
 /* ---------- Buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; font: 600 16px var(--font-body); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s; }
@@ -70,7 +74,7 @@ p { margin: 0; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; background: radial-gradient(90% 70% at 55% 62%, rgba(226,83,27,.55) 0%, rgba(178,55,48,.35) 30%, rgba(74,26,34,.25) 55%, rgba(11,7,8,0) 80%); }
-.hero__ghost { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); text-align: center; font: 700 16vw/.8 var(--font-display); letter-spacing: -.03em; color: rgba(243,221,212,.07); white-space: nowrap; pointer-events: none; }
+.hero__ghost { position: absolute; left: 0; top: 46px; width: 1360px; text-align: center; font: 700 232px/.8 var(--font-display); -webkit-mask: url("../assets/img/hero-ghost-mask.png") 0 -46px / 1360px 765px no-repeat; mask: url("../assets/img/hero-ghost-mask.png") 0 -46px / 1360px 765px no-repeat; letter-spacing: -.03em; color: rgba(243,221,212,.07); white-space: nowrap; pointer-events: none; }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, rgba(11,7,8,0), var(--bg)); pointer-events: none; }
 .hero__head { position: relative; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-end; padding-top: 56px; }
 .hero__title { flex: 1 1 560px; font-size: clamp(48px, 7vw, 88px); line-height: .92; letter-spacing: -.035em; }
@@ -82,14 +86,21 @@ p { margin: 0; }
 .stage { position: relative; max-width: 1360px; margin: 8px auto 0; --s: 1; }
 .stage__box { position: relative; width: 100%; aspect-ratio: 1360 / 765; }
 .stage__inner { position: absolute; left: 0; top: 0; width: 1360px; height: 765px; transform-origin: 0 0; transform: scale(var(--s)); }
-/* The photo is not inside the scaled layer on purpose: outside it, lighten blends it with the ghost wordmark behind. */
-.stage__photo { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: lighten; }
+.stage__photo { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fade-edges { -webkit-mask-image: var(--fade-x), var(--fade-y); -webkit-mask-composite: source-in; mask-image: var(--fade-x), var(--fade-y); mask-composite: intersect; }
 .screen { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; overflow: hidden; transform-origin: 0 0;
   transform: matrix3d(0.32199613,0.014917209,0,-7.3063702e-05,-0.059943885,0.43629845,0,1.0647946e-07,0,0,1,0,575,106,0,1);
-  background: radial-gradient(80% 90% at 30% 20%, #3A1A1E 0%, #170B0D 60%, #0B0708 100%); }
-.screen .mg { position: absolute; left: 220px; top: 20px; }
-.screen__glare { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 35%, rgba(255,255,255,0) 60%); pointer-events: none; }
+  background: #1a0a0c url("../assets/img/desktop-wallpaper.webp") center / cover no-repeat; }
+.screen__app { position: absolute; left: 262px; top: 50px; transform: scale(.9); transform-origin: 0 0; }
+.screen__app .mg { box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 70px rgba(0,0,0,.55); }
+.screen__glare { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 45%); pointer-events: none; }
+.menubar { position: absolute; left: 0; right: 0; top: 0; height: 28px; padding: 0 14px; display: flex; align-items: center; gap: 20px; background: rgba(20,8,10,.45); color: #fff; font: 500 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, sans-serif; }
+.menubar b { font-weight: 700; }
+.menubar__flex { flex: 1; }
+.menubar__app { width: 26px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; background: rgba(255,255,255,.22); }
+.menubar__app svg { width: 15px; height: 15px; }
+.menubar__icon { width: 18px; height: 13px; }
+.menubar__icon--bat { width: 26px; }
 .float { position: absolute; padding: 18px 20px; border-radius: 20px; }
 .float small { display: block; font-size: 13px; color: var(--muted); }
 .float strong { display: block; margin-top: 6px; font: 700 26px/1.05 var(--font-display); }

@@ -7,7 +7,9 @@
   <meta name="description" data-i18n-content="meta.desc" content="MusicGeek lives in your Mac’s menu bar. Drop a song or a whole folder and see where its music really stops.">
   <meta name="theme-color" content="#0B0708">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/img/hero-laptop-1360.webp" as="image" type="image/webp" imagesrcset="assets/img/hero-laptop-1360.webp 1360w, assets/img/hero-laptop.webp 2040w" imagesizes="(max-width: 1360px) 100vw, 1360px" fetchpriority="high">
   <link rel="preload" href="assets/fonts/CroscatAsh-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/CroscatAsh-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -42,12 +44,21 @@
     </div>
 
     <div class="stage" data-scale-to="1360">
-      <div class="hero__ghost" aria-hidden="true">MUSICGEEK</div>
       <div class="stage__box">
-        <img class="stage__photo fade-edges" src="assets/img/hero-laptop.jpg" width="1360" height="765" alt="Laptop on a volcanic rock with MusicGeek open" data-i18n-alt="hero.alt">
+        <img class="stage__photo fade-edges" src="assets/img/hero-laptop-1360.webp" srcset="assets/img/hero-laptop-1360.webp 1360w, assets/img/hero-laptop.webp 2040w" sizes="(max-width: 1360px) 100vw, 1360px" width="1360" height="765" fetchpriority="high" decoding="async" alt="Laptop on a volcanic rock with MusicGeek open" data-i18n-alt="hero.alt">
         <div class="stage__inner">
+          <div class="hero__ghost" aria-hidden="true">MUSICGEEK</div>
           <div class="screen" inert>
-            <div data-app-window></div>
+            <div class="menubar" aria-hidden="true">
+              <b>MusicGeek</b>
+              <span data-i18n="mac.file">File</span><span data-i18n="mac.edit">Edit</span><span data-i18n="mac.view">View</span><span data-i18n="mac.window">Window</span><span data-i18n="mac.help">Help</span>
+              <span class="menubar__flex"></span>
+              <span class="menubar__app"><svg viewBox="0 0 64 64"><polyline points="6,46 6,20 18,40 30,14 42,46 42,30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="44" r="5.5" fill="#fff"/></svg></span>
+              <svg class="menubar__icon" viewBox="0 0 20 14"><path d="M10 13 L13 9.6 A4.6 4.6 0 0 0 7 9.6 Z" fill="#fff"/><path d="M4.2 6.9 A8.4 8.4 0 0 1 15.8 6.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M1.3 3.9 A12.6 12.6 0 0 1 18.7 3.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="menubar__icon menubar__icon--bat" viewBox="0 0 27 13"><rect x="0.8" y="0.8" width="22.4" height="11.4" rx="3.2" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><rect x="2.6" y="2.6" width="15" height="7.8" rx="1.6" fill="#fff"/><path d="M24.6 4.6 Q26 5 26 6.5 Q26 8 24.6 8.4 Z" fill="rgba(255,255,255,.55)"/></svg>
+              <span data-i18n="mac.clock">Sat 23:40</span>
+            </div>
+            <div class="screen__app" data-app-window></div>
             <div class="screen__glare" aria-hidden="true"></div>
           </div>
           <div class="float float--formats glass">
@@ -85,7 +96,7 @@
 
     <section class="wrap section split">
       <div class="usb">
-        <img class="fade-edges" src="assets/img/usb.jpg" loading="lazy" width="2040" height="1147" alt="Translucent USB stick with a spectrogram glowing inside" data-i18n-alt="usb.alt">
+        <img class="fade-edges" src="assets/img/usb.webp" decoding="async" width="1460" height="821" alt="Translucent USB stick with a spectrogram glowing inside" data-i18n-alt="usb.alt">
       </div>
       <div class="split__text">
         <h2 data-i18n="usb.title">Scan the whole USB before the gig.</h2>
