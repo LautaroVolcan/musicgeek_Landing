@@ -88,9 +88,10 @@ p { margin: 0; }
 .stage__inner { position: absolute; left: 0; top: 0; width: 1360px; height: 765px; transform-origin: 0 0; transform: scale(var(--s)); }
 .stage__photo { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fade-edges { -webkit-mask-image: var(--fade-x), var(--fade-y); -webkit-mask-composite: source-in; mask-image: var(--fade-x), var(--fade-y); mask-composite: intersect; }
-.screen { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; overflow: hidden; transform-origin: 0 0;
-  transform: matrix3d(0.32199613,0.014917209,0,-7.3063702e-05,-0.059943885,0.43629845,0,1.0647946e-07,0,0,1,0,575,106,0,1);
-  background: #1a0a0c url("../assets/img/desktop-wallpaper.webp") center / cover no-repeat; }
+/* The laptop screen is a pre-rendered image (tools/render-screens.py): a live 3D-transformed DOM looked blurry. */
+.screen-shot { position: absolute; left: 527px; top: 106px; width: 562px; height: 417px; max-width: none; }
+/* Desktop used by tools/screen.html */
+.desk { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #1a0a0c url("../assets/img/desktop-wallpaper.webp") center / cover no-repeat; }
 .screen__app { position: absolute; left: 262px; top: 50px; transform: scale(.9); transform-origin: 0 0; }
 .screen__app .mg { box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 70px rgba(0,0,0,.55); }
 .screen__glare { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 45%); pointer-events: none; }

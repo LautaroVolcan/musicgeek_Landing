@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>MusicGeek · hero screen (for render-screens.py)</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>html,body{margin:0;background:#000}</style>
+</head>
+<body>
+<!--
+  The Mac desktop shown on the laptop in the hero, at its real size (1280×800).
+  tools/render-screens.py screenshots this page and maps it onto the laptop screen.
+  ?lang=en|es  ?file=fake|real
+-->
+<div class="desk">
+            <div class="menubar" aria-hidden="true">
+              <b>MusicGeek</b>
+              <span data-i18n="mac.file">File</span><span data-i18n="mac.edit">Edit</span><span data-i18n="mac.view">View</span><span data-i18n="mac.window">Window</span><span data-i18n="mac.help">Help</span>
+              <span class="menubar__flex"></span>
+              <span class="menubar__app"><svg width="15" height="15" viewBox="0 0 64 64"><polyline points="6,46 6,20 18,40 30,14 42,46 42,30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="44" r="5.5" fill="#fff"/></svg></span>
+              <svg class="menubar__icon" width="18" height="13" viewBox="0 0 20 14"><path d="M10 13 L13 9.6 A4.6 4.6 0 0 0 7 9.6 Z" fill="#fff"/><path d="M4.2 6.9 A8.4 8.4 0 0 1 15.8 6.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M1.3 3.9 A12.6 12.6 0 0 1 18.7 3.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="menubar__icon menubar__icon--bat" width="26" height="13" viewBox="0 0 27 13"><rect x="0.8" y="0.8" width="22.4" height="11.4" rx="3.2" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><rect x="2.6" y="2.6" width="15" height="7.8" rx="1.6" fill="#fff"/><path d="M24.6 4.6 Q26 5 26 6.5 Q26 8 24.6 8.4 Z" fill="rgba(255,255,255,.55)"/></svg>
+              <span data-i18n="mac.clock">Sat 23:40</span>
+            </div>
+            <div class="screen__app" id="app-window"></div>
+            <div class="screen__glare" aria-hidden="true"></div>
+          
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/app-window.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const lang = q.get('lang') === 'es' ? 'es' : 'en';
+  const t = window.MG_I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = t[el.dataset.i18n]; });
+  document.getElementById('app-window').innerHTML = window.renderAppWindow({ lang, file: q.get('file') === 'real' ? 'real' : 'fake', tab: 'analyze' });
+  document.fonts.ready.then(() => document.body.setAttribute('data-ready', '1'));
+</script>
+</body>
+</html>

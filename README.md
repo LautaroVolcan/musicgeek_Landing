@@ -11,6 +11,7 @@ index.html            the page
 css/styles.css        styles (landing palette + the app window)
 js/i18n.js            page texts in English and Spanish (Spain, tú)
 js/app-window.js      draws the MusicGeek window, matching the real app (v0.10): Analyze, Artwork and Convert tabs
+tools/                screen.html + render-screens.py: build the laptop-screen images of the hero
 js/main.js            language, tabs and demo actions of the window, scaling of the fixed-size pieces
 assets/fonts/         Croscat Ash (OFL) and Satoshi (ITF FFL), each with its license
 assets/img/           hero render (WebP 1360/2040), desktop wallpaper, ghost-word mask, USB render, spectrograms, logo, favicon
@@ -37,7 +38,7 @@ English and Spanish in the same page. Order of choice: `?lang=es` / `?lang=en` i
 - CSS and JS are linked with `?v=…`. Change that value in `index.html` on every update, or browsers (and GitHub Pages' 10-minute cache) can mix a new page with old styles.
 
 - The big MUSICGEEK behind the laptop is masked with `hero-ghost-mask.png` (the laptop cut out of the render), so it never sits on top of the Mac. If the render changes, the mask has to be redone.
-- The hero places the app window on the laptop screen with a `matrix3d` transform calculated from the screen corners in `hero-laptop.jpg`. If the render changes, the matrix in `.screen` has to be recalculated.
+- The laptop screen in the hero is a set of pre-rendered images (`screen-{en,es}-{fake,real}.webp`), one per language and file. A live 3D-transformed window looked blurry. After any change to the app window, the wallpaper or the menu bar, run `python3 tools/render-screens.py` (instructions inside). The screen corners are in that script.
 - The window texts come from the app's own strings (EN and ES are both in `app-window.js`). Keep them in sync when the app changes.
 - Placeholders still to fill: Pro price (`[PRECIO]`), download and checkout links (`href="#"`), Privacy and Support pages.
 - The font licenses must stay next to the font files.

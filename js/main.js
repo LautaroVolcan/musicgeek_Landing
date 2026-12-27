@@ -45,9 +45,14 @@
 
   // ---------- windows ----------
   function draw() {
+    // Hero: the laptop screen is a pre-rendered image per language and file (tools/render-screens.py).
+    const shot = document.querySelector('.screen-shot');
+    if (shot) {
+      const src = `assets/img/screen-${state.lang}-${state.file}.webp`;
+      if (!shot.src.endsWith(src)) shot.src = src;
+    }
     document.querySelectorAll('[data-app-window]').forEach((slot) => {
-      // The hero window always shows Analyze; the one in "The app" section follows the tabs.
-      const s = slot.hasAttribute('data-interactive') ? state : { ...state, tab: 'analyze' };
+      const s = state;
       const focused = slot.contains(document.activeElement) ? document.activeElement : null;
       const key = focused && focused.dataset.mg ? focused.dataset.mg + '|' + (focused.dataset.v || '') : null;
       slot.innerHTML = window.renderAppWindow(s);
@@ -140,7 +145,12 @@
     all();
   }
 
-  ['assets/img/spec-fake.webp', 'assets/img/spec-real.webp'].forEach((src) => { new Image().src = src; });
+  // Warm the cache for what the toggles show next, once the page has loaded.
+  window.addEventListener('load', () => {
+    const other = state.lang === 'es' ? 'en' : 'es';
+    ['assets/img/spec-real.webp', `assets/img/screen-${state.lang}-real.webp`, `assets/img/screen-${other}-fake.webp`, `assets/img/screen-${other}-real.webp`]
+      .forEach((src) => { new Image().src = src; });
+  });
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
