@@ -34,6 +34,8 @@ English and Spanish in the same page. Order of choice: `?lang=es` / `?lang=en` i
 
 ## Notes
 
+- CSS and JS are linked with `?v=…`. Change that value in `index.html` on every update, or browsers (and GitHub Pages' 10-minute cache) can mix a new page with old styles.
+
 - The big MUSICGEEK behind the laptop is masked with `hero-ghost-mask.png` (the laptop cut out of the render), so it never sits on top of the Mac. If the render changes, the mask has to be redone.
 - The hero places the app window on the laptop screen with a `matrix3d` transform calculated from the screen corners in `hero-laptop.jpg`. If the render changes, the matrix in `.screen` has to be recalculated.
 - The window texts come from the app's own strings (EN and ES are both in `app-window.js`). Keep them in sync when the app changes.
