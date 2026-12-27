@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MusicGeek · Is your FLAC really lossless?</title>
+  <meta name="description" content="MusicGeek lives in your Mac’s menu bar. Drop a song or a whole folder and see where its music really stops.">
+  <meta name="theme-color" content="#0B0708">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/CroscatAsh-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="#top" id="top" aria-label="MusicGeek">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><polyline points="6,46 6,20 18,40 30,14 42,46 42,30" fill="none" stroke="#F3DDD4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="44" r="4.5" fill="#B23730"/></svg>
+        <span class="wordmark">musicgeek</span>
+      </a>
+      <div class="nav__links">
+        <a href="#app">The app</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn btn--primary btn--sm" href="#download">Download free</a>
+      </div>
+    </nav>
+
+    <div class="wrap hero__head">
+      <h1 class="hero__title">Is your FLAC<br>really lossless?</h1>
+      <div class="hero__side">
+        <p class="hero__lead">MusicGeek lives in your Mac’s menu bar. Drop a song or a whole folder and see where its music really stops.</p>
+        <div class="actions" id="download">
+          <a class="btn btn--primary" href="#">Download free for macOS</a>
+          <a class="btn btn--ghost" href="#pricing">See Pro</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" data-scale-to="1360">
+      <div class="hero__ghost" aria-hidden="true">MUSICGEEK</div>
+      <div class="stage__box">
+        <div class="stage__inner scaled">
+          <img class="stage__photo fade-edges" src="assets/img/hero-laptop.jpg" width="1360" height="765" alt="Laptop on a volcanic rock with MusicGeek open">
+          <div class="screen">
+            <div data-app-window></div>
+            <div class="screen__glare" aria-hidden="true"></div>
+          </div>
+          <div class="float float--formats glass">
+            <small>Reads</small>
+            <strong>FLAC · AIFF · WAV · ALAC · MP3</strong>
+          </div>
+          <div class="float float--files glass">
+            <small>Try a file</small>
+            <button type="button" class="pick" data-file="fake" aria-pressed="true">track_07.flac</button>
+            <button type="button" class="pick" data-file="real" aria-pressed="false">track_08.flac</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap section split" id="app">
+      <div class="split__text">
+        <h2>This is the app.<br>Nothing staged.</h2>
+        <p>Drop a file and MusicGeek draws its spectrogram. If the music hits a wall at 16 kHz, a red line marks the cut and the verdict tells you, in plain words, where the file really came from.</p>
+        <p>Format, bitrate, loudness, true peak and stereo, all on one screen.</p>
+        <div class="actions">
+          <button type="button" class="pick" data-file="fake" aria-pressed="true">Fake FLAC</button>
+          <button type="button" class="pick" data-file="real" aria-pressed="false">Real FLAC</button>
+        </div>
+      </div>
+      <div class="frame glass">
+        <div class="frame__box" data-scale-to="840">
+          <div class="scaled" data-app-window></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section split">
+      <div class="usb">
+        <img class="fade-edges" src="assets/img/usb.jpg" loading="lazy" width="2040" height="1147" alt="Translucent USB stick with a spectrogram glowing inside">
+      </div>
+      <div class="split__text">
+        <h2>Scan the whole USB before the gig.</h2>
+        <p>Drop a folder and MusicGeek checks every track, then gives you a plan: what to keep, what to replace and what to convert.</p>
+        <p>Optional loudness for the whole folder, and covers that are missing or too heavy, fixed in place.</p>
+      </div>
+    </section>
+
+    <section class="wrap section features">
+      <h2>Everything a music nerd checks</h2>
+      <div class="grid">
+        <article class="card glass"><h3>Real quality</h3><p>Fake lossless, inflated MP3s and hi-res that isn’t.</p></article>
+        <article class="card glass"><h3>Stereo and phase</h3><p>Mono dressed as stereo, or bass that cancels out on a mono club system.</p></article>
+        <article class="card glass"><h3>Loudness</h3><p>Integrated LUFS, loudness range and true peak, with a warning when it clips.</p></article>
+        <article class="card glass"><h3>Folder plan</h3><p>Drop a folder: what to do with every track, grouped.</p></article>
+        <article class="card glass"><h3>Covers</h3><p>Missing or oversized artwork, found and fixed in the file.</p></article>
+        <article class="card glass"><h3>Convert</h3><p>FLAC, AIFF, WAV and more, in batch, with ffmpeg built in.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="pricing">
+      <h2>Free to check. Pro to fix.</h2>
+      <div class="plans">
+        <div class="plan plan--free">
+          <div class="plan__name">Free</div>
+          <div class="plan__price">0 €</div>
+          <p>Analyze one song at a time · Spectrogram and verdict · Built-in guide</p>
+          <a class="btn btn--line" href="#download">Download free</a>
+        </div>
+        <div class="plan plan--pro">
+          <div class="plan__name">Pro</div>
+          <div class="plan__price">[PRECIO] <span>one-time</span></div>
+          <p>Everything in Free · Folder scan and plan · Batch conversion · Cover fixes · Spectrogram export</p>
+          <a class="btn btn--dark" href="#">Get Pro</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer__brand">
+      <img src="assets/img/logo-croscat-studio.svg" alt="Croscat Studio">
+      <span>Designed and developed by Croscat Studio</span>
+    </div>
+    <div>Privacy · Support · <span id="year">2027</span></div>
+  </footer>
+
+  <script src="js/app-window.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

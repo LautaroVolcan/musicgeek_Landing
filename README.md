@@ -1,0 +1,35 @@
+# MusicGeek · landing
+
+Static landing page for **MusicGeek**, the macOS menu bar app that checks whether your music is really lossless. Designed and developed by Croscat Studio.
+
+No build step: plain HTML, CSS and JS.
+
+## Structure
+
+```
+index.html            the page
+css/styles.css        styles (landing palette + the app window)
+js/app-window.js      draws the MusicGeek window, matching the real app (v0.10)
+js/main.js            fake/real file toggle and scaling of the fixed-size pieces
+assets/fonts/         Croscat Ash (OFL) and Satoshi (ITF FFL), each with its license
+assets/img/           hero render, USB render, spectrograms, Croscat Studio logo, favicon
+```
+
+## Run it locally
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Publish with GitHub Pages
+
+Settings → Pages → Source: *Deploy from a branch* → `main` / `/ (root)`.
+
+## Notes
+
+- The hero places the app window on the laptop screen with a `matrix3d` transform calculated from the screen corners in `hero-laptop.jpg`. If the render changes, the matrix in `.screen` has to be recalculated.
+- The window texts come from the app's own strings (EN and ES are both in `app-window.js`). Keep them in sync when the app changes.
+- Placeholders still to fill: Pro price (`[PRECIO]`), download and checkout links (`href="#"`), Privacy and Support pages.
+- The font licenses must stay next to the font files.
