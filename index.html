@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MusicGeek · Is your FLAC really lossless?</title>
-  <meta name="description" content="MusicGeek lives in your Mac’s menu bar. Drop a song or a whole folder and see where its music really stops.">
+  <title data-i18n="meta.title">MusicGeek · Is your FLAC really lossless?</title>
+  <meta name="description" data-i18n-content="meta.desc" content="MusicGeek lives in your Mac’s menu bar. Drop a song or a whole folder and see where its music really stops.">
   <meta name="theme-color" content="#0B0708">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/CroscatAsh-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,19 +20,23 @@
         <span class="wordmark"><b>music</b>geek</span>
       </a>
       <div class="nav__links">
-        <a href="#app">The app</a>
-        <a href="#pricing">Pricing</a>
-        <a class="btn btn--primary btn--sm" href="#download">Download free</a>
+        <a href="#app" data-i18n="nav.app">The app</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <div class="langsw" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="btn btn--primary btn--sm nav__cta" href="#download" data-i18n="nav.download">Download free</a>
       </div>
     </nav>
 
     <div class="wrap hero__head">
-      <h1 class="hero__title">Is your FLAC<br>really lossless?</h1>
+      <h1 class="hero__title" data-i18n="hero.title">Is your FLAC<br>really lossless?</h1>
       <div class="hero__side">
-        <p class="hero__lead">MusicGeek lives in your Mac’s menu bar. Drop a song or a whole folder and see where its music really stops.</p>
+        <p class="hero__lead" data-i18n="hero.lead">MusicGeek lives in your Mac’s menu bar. Drop a song or a whole folder and see where its music really stops.</p>
         <div class="actions" id="download">
-          <a class="btn btn--primary" href="#">Download free for macOS</a>
-          <a class="btn btn--ghost" href="#pricing">See Pro</a>
+          <a class="btn btn--primary" href="#" data-i18n="hero.download">Download free for macOS</a>
+          <a class="btn btn--ghost" href="#pricing" data-i18n="hero.pro">See Pro</a>
         </div>
       </div>
     </div>
@@ -40,18 +44,18 @@
     <div class="stage" data-scale-to="1360">
       <div class="hero__ghost" aria-hidden="true">MUSICGEEK</div>
       <div class="stage__box">
-        <img class="stage__photo fade-edges" src="assets/img/hero-laptop.jpg" width="1360" height="765" alt="Laptop on a volcanic rock with MusicGeek open">
+        <img class="stage__photo fade-edges" src="assets/img/hero-laptop.jpg" width="1360" height="765" alt="Laptop on a volcanic rock with MusicGeek open" data-i18n-alt="hero.alt">
         <div class="stage__inner">
-          <div class="screen">
+          <div class="screen" inert>
             <div data-app-window></div>
             <div class="screen__glare" aria-hidden="true"></div>
           </div>
           <div class="float float--formats glass">
-            <small>Reads</small>
+            <small data-i18n="hero.reads">Reads</small>
             <strong>FLAC · AIFF · WAV · ALAC · MP3</strong>
           </div>
           <div class="float float--files glass">
-            <small>Try a file</small>
+            <small data-i18n="hero.try">Try a file</small>
             <button type="button" class="pick" data-file="fake" aria-pressed="true">track_07.flac</button>
             <button type="button" class="pick" data-file="real" aria-pressed="false">track_08.flac</button>
           </div>
@@ -63,58 +67,59 @@
   <main>
     <section class="wrap section split" id="app">
       <div class="split__text">
-        <h2>This is the app.<br>Nothing staged.</h2>
-        <p>Drop a file and MusicGeek draws its spectrogram. If the music hits a wall at 16 kHz, a red line marks the cut and the verdict tells you, in plain words, where the file really came from.</p>
-        <p>Format, bitrate, loudness, true peak and stereo, all on one screen.</p>
+        <h2 data-i18n="app.title">This is the app.<br>Nothing staged.</h2>
+        <p data-i18n="app.p1">Drop a file and MusicGeek draws its spectrogram. If the music hits a wall at 16 kHz, a red line marks the cut and the verdict tells you, in plain words, where the file really came from.</p>
+        <p data-i18n="app.p2">Format, bitrate, loudness, true peak and stereo, all on one screen.</p>
+        <p class="hint" data-i18n="app.hint">Click around: the three tabs work like in the app.</p>
         <div class="actions">
-          <button type="button" class="pick" data-file="fake" aria-pressed="true">Fake FLAC</button>
-          <button type="button" class="pick" data-file="real" aria-pressed="false">Real FLAC</button>
+          <button type="button" class="pick" data-file="fake" aria-pressed="true" data-i18n="app.fake">Fake FLAC</button>
+          <button type="button" class="pick" data-file="real" aria-pressed="false" data-i18n="app.real">Real FLAC</button>
         </div>
       </div>
       <div class="frame glass">
         <div class="frame__box" data-scale-to="840">
-          <div data-app-window></div>
+          <div data-app-window data-interactive role="region" aria-label="MusicGeek window, interactive" data-i18n-aria="app.window"></div>
         </div>
       </div>
     </section>
 
     <section class="wrap section split">
       <div class="usb">
-        <img class="fade-edges" src="assets/img/usb.jpg" loading="lazy" width="2040" height="1147" alt="Translucent USB stick with a spectrogram glowing inside">
+        <img class="fade-edges" src="assets/img/usb.jpg" loading="lazy" width="2040" height="1147" alt="Translucent USB stick with a spectrogram glowing inside" data-i18n-alt="usb.alt">
       </div>
       <div class="split__text">
-        <h2>Scan the whole USB before the gig.</h2>
-        <p>Drop a folder and MusicGeek checks every track, then gives you a plan: what to keep, what to replace and what to convert.</p>
-        <p>Optional loudness for the whole folder, and covers that are missing or too heavy, fixed in place.</p>
+        <h2 data-i18n="usb.title">Scan the whole USB before the gig.</h2>
+        <p data-i18n="usb.p1">Drop a folder and MusicGeek checks every track, then gives you a plan: what to keep, what to replace and what to convert.</p>
+        <p data-i18n="usb.p2">Optional loudness for the whole folder, and covers that are missing or too heavy, fixed in place.</p>
       </div>
     </section>
 
     <section class="wrap section features">
-      <h2>Everything a music nerd checks</h2>
+      <h2 data-i18n="feat.title">Everything a music nerd checks</h2>
       <div class="grid">
-        <article class="card glass"><h3>Real quality</h3><p>Fake lossless, inflated MP3s and hi-res that isn’t.</p></article>
-        <article class="card glass"><h3>Stereo and phase</h3><p>Mono dressed as stereo, or bass that cancels out on a mono club system.</p></article>
-        <article class="card glass"><h3>Loudness</h3><p>Integrated LUFS, loudness range and true peak, with a warning when it clips.</p></article>
-        <article class="card glass"><h3>Folder plan</h3><p>Drop a folder: what to do with every track, grouped.</p></article>
-        <article class="card glass"><h3>Covers</h3><p>Missing or oversized artwork, found and fixed in the file.</p></article>
-        <article class="card glass"><h3>Convert</h3><p>FLAC, AIFF, WAV and more, in batch, with ffmpeg built in.</p></article>
+        <article class="card glass"><h3 data-i18n="feat.1t">Real quality</h3><p data-i18n="feat.1d">Fake lossless, inflated MP3s and hi-res that isn’t.</p></article>
+        <article class="card glass"><h3 data-i18n="feat.2t">Stereo and phase</h3><p data-i18n="feat.2d">Mono dressed as stereo, or bass that cancels out on a mono club system.</p></article>
+        <article class="card glass"><h3 data-i18n="feat.3t">Loudness</h3><p data-i18n="feat.3d">Integrated LUFS, loudness range and true peak, with a warning when it clips.</p></article>
+        <article class="card glass"><h3 data-i18n="feat.4t">Folder plan</h3><p data-i18n="feat.4d">Drop a folder: what to do with every track, grouped.</p></article>
+        <article class="card glass"><h3 data-i18n="feat.5t">Covers</h3><p data-i18n="feat.5d">Missing or oversized artwork, found and fixed in the file.</p></article>
+        <article class="card glass"><h3 data-i18n="feat.6t">Convert</h3><p data-i18n="feat.6d">FLAC, AIFF, WAV and more, in batch, with ffmpeg built in.</p></article>
       </div>
     </section>
 
     <section class="wrap section" id="pricing">
-      <h2>Free to check. Pro to fix.</h2>
+      <h2 data-i18n="price.title">Free to check. Pro to fix.</h2>
       <div class="plans">
         <div class="plan plan--free">
-          <div class="plan__name">Free</div>
+          <div class="plan__name" data-i18n="price.free">Free</div>
           <div class="plan__price">0 €</div>
-          <p>Analyze one song at a time · Spectrogram and verdict · Built-in guide</p>
-          <a class="btn btn--line" href="#download">Download free</a>
+          <p data-i18n="price.freeList">Analyze one song at a time · Spectrogram and verdict · Built-in guide</p>
+          <a class="btn btn--line" href="#download" data-i18n="price.freeBtn">Download free</a>
         </div>
         <div class="plan plan--pro">
           <div class="plan__name">Pro</div>
-          <div class="plan__price">[PRECIO] <span>one-time</span></div>
-          <p>Everything in Free · Folder scan and plan · Batch conversion · Cover fixes · Spectrogram export</p>
-          <a class="btn btn--dark" href="#">Get Pro</a>
+          <div class="plan__price">[PRECIO] <span data-i18n="price.once">one-time</span></div>
+          <p data-i18n="price.proList">Everything in Free · Folder scan and plan · Batch conversion · Cover fixes · Spectrogram export</p>
+          <a class="btn btn--dark" href="#" data-i18n="price.proBtn">Get Pro</a>
         </div>
       </div>
     </section>
@@ -123,11 +128,12 @@
   <footer class="wrap footer">
     <a class="footer__brand" href="https://lautarovolcan.github.io/croscatstudio/">
       <img src="assets/img/logo-croscat-studio.svg" alt="Croscat Studio">
-      <span>Designed and developed by Croscat Studio</span>
+      <span data-i18n="foot.credit">Designed and developed by Croscat Studio</span>
     </a>
-    <div>Privacy · Support · <span id="year">2027</span></div>
+    <div><span data-i18n="foot.privacy">Privacy</span> · <span data-i18n="foot.support">Support</span> · <span id="year">2027</span></div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/app-window.js"></script>
   <script src="js/main.js"></script>
 </body>

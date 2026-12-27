@@ -9,8 +9,9 @@ No build step: plain HTML, CSS and JS.
 ```
 index.html            the page
 css/styles.css        styles (landing palette + the app window)
-js/app-window.js      draws the MusicGeek window, matching the real app (v0.10)
-js/main.js            fake/real file toggle and scaling of the fixed-size pieces
+js/i18n.js            page texts in English and Spanish (Spain, tú)
+js/app-window.js      draws the MusicGeek window, matching the real app (v0.10): Analyze, Artwork and Convert tabs
+js/main.js            language, tabs and demo actions of the window, scaling of the fixed-size pieces
 assets/fonts/         Croscat Ash (OFL) and Satoshi (ITF FFL), each with its license
 assets/img/           hero render, USB render, spectrograms, Croscat Studio logo, favicon
 ```
@@ -26,6 +27,10 @@ Then open http://localhost:8000.
 ## Publish with GitHub Pages
 
 Settings → Pages → Source: *Deploy from a branch* → `main` / `/ (root)`.
+
+## Languages
+
+English and Spanish in the same page. Order of choice: `?lang=es` / `?lang=en` in the URL, then the visitor's last choice, then the browser language (Spanish, Catalan, Galician or Basque → Spanish), otherwise English. Use `?lang=es` in links and ads aimed at Spain.
 
 ## Notes
 
