@@ -143,7 +143,9 @@ p { margin: 0; }
 .footer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 96px; padding-bottom: 40px; color: #9C8A84; font-size: 14px; }
 .footer__brand { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; text-decoration: none; color: inherit; }
 .footer__brand:hover { color: var(--text); }
-.footer__brand img { height: 22px; width: auto; }
+.footer__logo { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.footer__icon { height: 22px; width: auto; flex: none; }
+.wordmark--croscat { font-size: 26px; }
 
 /* ---------- The app window (MusicGeek v0.10, from the SwiftUI code) ---------- */
 .mg { --bg: #1C1C1E; --card: rgba(38,38,40,.75); --chip: #38383A; --border: rgba(255,255,255,.07); --text: #ECECEE; --muted: #8E8E93; --red: #B23730; --red-text: #E0675F; --green: #34C759; --amber: #E0A030;
